@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Матери, мама Таня!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #e1bee7 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #4a2c3a;
+  }
+  
+  .hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: float 12s linear infinite;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+  
+  .hero {
+    text-align: center;
+    padding: 60px 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(180, 80, 130, 0.25);
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+  }
+  
+  .crown {
+    font-size: 60px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  h1 {
+    font-size: 3em;
+    background: linear-gradient(45deg, #c2185b, #7b1fa2, #c2185b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    font-weight: bold;
+  }
+  
+  .subtitle {
+    font-size: 1.4em;
+    color: #7b3f5e;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+  
+  .name-highlight {
+    display: inline-block;
+    padding: 8px 25px;
+    background: linear-gradient(135deg, #f06292, #ba68c8);
+    color: white;
+    border-radius: 30px;
+    font-weight: bold;
+    font-style: normal;
+    box-shadow: 0 8px 20px rgba(186, 104, 200, 0.4);
+  }
+  
+  .heart-divider {
+    font-size: 30px;
+    color: #c2185b;
+    margin: 20px 0;
+    letter-spacing: 10px;
+  }
+  
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 40px rgba(180, 80, 130, 0.2);
+    border-left: 6px solid #f06292;
+  }
+  
+  .card h2 {
+    color: #ad1457;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .card p {
+    font-size: 1.15em;
+    line-height: 1.9;
+    color: #4a2c3a;
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+  
+  .qualities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+  }
+  
+  .quality {
+    background: linear-gradient(135deg, #f8bbd0, #e1bee7);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.3s;
+    box-shadow: 0 6px 15px rgba(180, 80, 130, 0.15);
+  }
+  
+  .quality:hover {
+    transform: translateY(-5px) scale(1.03);
+  }
+  
+  .quality .emoji {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 10px;
+  }
+  
+  .quality .label {
+    font-weight: bold;
+    color: #6a1b4d;
+    font-size: 1.05em;
+  }
+  
+  .signature {
+    text-align: right;
+    font-family: 'Brush Script MT', cursive, Georgia;
+    font-size: 2em;
+    color: #ad1457;
+    margin-top: 30px;
+    padding-right: 20px;
+  }
+  
+  .final {
+    text-align: center;
+    padding: 50px 30px;
+    background: linear-gradient(135deg, #c2185b, #7b1fa2);
+    color: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(123, 31, 162, 0.4);
+  }
+  
+  .final h2 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    color: white;
+  }
+  
+  .final p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+  
+  .big-heart {
+    font-size: 80px;
+    display: inline-block;
+    animation: pulse 1.5s ease-in-out infinite;
+    margin-top: 20px;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  
+  .from {
+    margin-top: 30px;
+    font-size: 1.3em;
+    font-style: italic;
+    opacity: 0.95;
+  }
+  
+  @media (max-width: 600px) {
+    h1 { font-size: 2em; }
+    .subtitle { font-size: 1.1em; }
+    .card { padding: 25px; }
+    .card h2 { font-size: 1.4em; }
+    .card p { font-size: 1em; }
+    .hero { padding: 40px 20px; }
+    .signature { font-size: 1.5em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+  
+  <div class="hero">
+    <div class="crown">👑</div>
+    <h1>С Днём Матери!</h1>
+    <p class="subtitle">Дорогая моя <span class="name-highlight">мама Таня</span></p>
+    <div class="heart-divider">❤ ❤ ❤</div>
+  </div>
+  
+  <div class="card">
+    <h2>💐 Самой лучшей на свете</h2>
+    <p>
+      Мамочка, в этот прекрасный день я хочу сказать тебе то, что порой 
+      забываю говорить в суете будней: <strong>спасибо тебе за всё</strong>. 
+      За твою бесконечную любовь, за тепло твоих рук, за мудрые советы 
+      и за то, что ты всегда рядом — в радости и в трудную минуту.
+    </p>
+    <p>
+      Ты — мой самый близкий человек, моя поддержка и мой пример. 
+      Я вырос благодаря твоей заботе, и каждый мой успех — это частичка 
+      твоего труда и твоей любви.
+    </p>
+  </div>
+  
+  <div class="card">
+    <h2>✨ Ты у меня такая:</h2>
+    <div class="qualities">
+      <div class="quality">
+        <span class="emoji">💖</span>
+        <span class="label">Любящая</span>
+      </div>
+      <div class="quality">
+        <span class="emoji">🌷</span>
+        <span class="label">Красивая</span>
+      </div>
+      <div class="quality">
+        <span class="emoji">🌟</span>
+        <span class="label">Мудрая</span>
+      </div>
+      <div class="quality">
+        <span class="emoji">🤗</span>
+        <span class="label">Заботливая</span>
+      </div>
+      <div class="quality">
+        <span class="emoji">😊</span>
+        <span class="label">Добрая</span>
+      </div>
+      <div class="quality">
+        <span class="emoji">🦋</span>
+        <span class="label">Нежная</span>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 25px; font-style: italic; font-size: 1.2em; color: #6a1b4d;">
+      И самая-самая любимая мама на свете!
+    </p>
+  </div>
+  
+  <div class="card">
+    <h2>🎁 Мои пожелания тебе</h2>
+    <p>
+      Мамуля, я желаю тебе крепкого здоровья, чтобы каждый день приносил 
+      радость, а не заботы. Пусть глаза твои светятся счастьем, а улыбка 
+      не сходит с лица. Пусть все мечты сбываются, а близкие всегда 
+      будут рядом.
+    </p>
+    <p>
+      Желаю тебе больше отдыхать, путешествовать, заниматься тем, что 
+      приносит удовольствие. Ты это заслужила, ведь столько лет ты 
+      отдавала всё себя нам — теперь время позаботиться о себе. 🌸
+    </p>
+    <div class="signature">Твой Денис ❤</div>
+  </div>
+  
+  <div class="final">
+    <h2>Я тебя очень люблю!</h2>
+    <p>
+      Мама, ты — самое дорогое, что у меня есть.<br>
+      Спасибо, что ты моя мама. Спасибо, что ты — это ты.
+    </p>
+    <p style="font-size: 1.1em; margin-top: 20px;">
+      С Днём Матери, моя любимая Танюша! 💕
+    </p>
+    <div class="big-heart">❤️</div>
+    <div class="from">С любовью, твой сын Денис</div>
+  </div>
+  
+</div>
+
+<script>
+  const hearts = document.getElementById('hearts');
+  const symbols = ['❤️', '💖', '💕', '🌷', '🌸', '💗', '🩷'];
+  
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDelay = Math.random() * 12 + 's';
+    heart.style.animationDuration = (8 + Math.random() * 8) + 's';
+    heart.style.fontSize = (18 + Math.random() * 20) + 'px';
+    hearts.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
